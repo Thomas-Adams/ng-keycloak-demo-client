@@ -1,0 +1,75 @@
+/* You can add global styles to this file, and also import other style files */
+
+@use 'sass:map';
+@use 'sass:color';
+@use '@angular/material' as mat;
+@use './custom-m3-theme.scss' as m3-theme;
+
+@include mat.core();
+
+
+
+html {
+    @include mat.core-theme(m3-theme.$light-theme);
+    @include mat.all-component-themes(m3-theme.$light-theme);
+}
+
+.primary-button {
+    @include mat.button-color(m3-theme.$light-theme, $color-variant: primary);
+}
+
+// Apply secondary color variants for button components
+.secondary-button {
+    @include mat.button-color(m3-theme.$light-theme, $color-variant: secondary);
+}
+
+// Apply tertiary color variants for button components
+.tertiary-button {
+    @include mat.button-color(m3-theme.$light-theme, $color-variant: tertiary);
+}
+
+.primary {
+    @include mat.toolbar-color(m3-theme.$light-theme)
+}
+
+
+
+html, body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+
+.toolbar-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.form-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+:root .mat-toolbar.custom-toolbar,
+:root .mat-mdc-toolbar.custom-toolbar,
+.custom-toolbar {
+    --mat-toolbar-background-color: #a60041 !important;
+    --mat-toolbar-container-color: #a60041 !important;;
+    --mat-toolbar-font-color: white !important;;
+    --mat-toolbar-container-foreground-color: white !important;
+    background-color: var(--mat-toolbar-container-color) !important;
+    color: var(--mat-toolbar-container-foreground-color) !important;
+    --mat-icon-color: white  !important;
+}
+
+.mat-drawer {
+    border-top-right-radius: 0!important;
+    border-right-color: #a60041!important;
+}

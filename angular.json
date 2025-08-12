@@ -30,7 +30,8 @@
               }
             ],
             "styles": [
-              "src/styles.scss"
+
+              "src/styles-alt.scss"
             ],
             "scripts": []
           },
@@ -86,12 +87,15 @@
               }
             ],
             "styles": [
-              "src/styles.scss"
+                 "src/styles-alt.scss"
             ],
             "scripts": []
           }
         }
       }
     }
+  },
+  "cli": {
+    "analytics": false
   }
 }

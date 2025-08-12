@@ -1,0 +1,106 @@
+@use '@angular/material' as mat;
+@use 'sass:map';
+
+/// Step 1: Define your custom palettes
+
+/*$my-magenta: (
+    0: #ffffff,
+    10: #fff0f5,
+    20: #ffb3d9,
+    30: #ff66b3,
+    40: #ff1a8c,
+    50: #e60073,
+    60: #b30059,
+    70: #800040,
+    80: #4d0026,
+    90: #1a000d,
+    95: #0d000a,
+    98: #070004,
+    100: #000000
+);
+$my-violet: (
+    0: #ffffff,
+    10: #f2e7fe,
+    20: #d0b3ff,
+    30: #a066ff,
+    40: #8000ff,
+    50: #6600cc,
+    60: #4d0099,
+    70: #330066,
+    80: #1a0033,
+    90: #0d001a,
+    95: #090011,
+    98: #04000a,
+    100: #000000
+);*/
+
+$my-magenta: map.merge(
+        mat.$magenta-palette,
+        (
+            10: #fff0f5,
+            20: #ffb3d9,
+            30: #ff66b3,
+            40: #ff1a8c,
+            50: #e60073,
+            60: #b30059,
+            70: #800040,
+            80: #4d0026,
+            90: #1a000d,
+            95: #0d000a,
+            98: #070004,
+            100: #000000
+        )
+);
+
+$my-violet: map.merge(
+        mat.$violet-palette,
+        (
+            0: #ffffff,
+            10: #f2e7fe,
+            20: #d0b3ff,
+            30: #a066ff,
+            40: #8000ff,
+            50: #6600cc,
+            60: #4d0099,
+            70: #330066,
+            80: #1a0033,
+            90: #0d001a,
+            95: #090011,
+            98: #04000a,
+            100: #000000
+        ));
+
+
+
+
+
+/// Step 2: Generate the dark theme using `define-theme`
+$dark-theme: mat.define-theme((
+    color: (
+        theme-type: dark,
+        primary: $my-magenta,
+        tertiary: $my-violet,
+    ),
+    typography: (
+        brand-family: 'Roboto',
+        plain-family: 'Roboto',
+        bold-weight: 700,
+        medium-weight: 500,
+        regular-weight: 400,
+    )
+));
+
+$light-theme: mat.define-theme((
+    color: (
+        theme-type: light,
+        primary: $my-magenta,
+        tertiary: $my-violet,
+    ),
+    typography: (
+        brand-family: 'Roboto',
+        plain-family: 'Roboto',
+        bold-weight: 700,
+        medium-weight: 500,
+        regular-weight: 400,
+    )
+));

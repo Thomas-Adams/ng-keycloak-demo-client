@@ -1,0 +1,91 @@
+@use '@angular/material' as mat;
+
+$dark-theme: mat.define-theme((
+    color: (
+        theme-type: dark,
+        primary: mat.$magenta-palette,
+        tertiary: mat.$violet-palette,
+        use-system-variables: false,
+    ),
+    typography: (
+        plain-family: 'Roboto',
+        brand-family: 'Roboto',
+    ),
+    density:(scale:0)
+));
+
+html {
+    height: 100%;
+    background-color: var(--mdc-theme-surface); // optional override
+    color: var(--mdc-theme-on-surface); // optional override
+
+    @include mat.core-theme($dark-theme);
+    @include mat.all-component-themes($dark-theme);
+
+
+}
+
+body {
+    height: 100%;
+    margin: 0;
+    font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+.custom-toolbar.mat-toolbar {
+    color:  #FFABF3FF!important; //var(--mat-sys-primary) !important;
+    background:#810081FF!important; // var(--mat-sys-primary-container) !important;;
+}
+
+.custom-drawer.mat-drawer {
+    border-top-right-radius: 0 !important;
+}
+
+.custom-primary-button {
+    color:  #FFABF3FF!important; //var(--mat-sys-primary) !important;
+    background:#810081FF!important; // var(--mat-sys-primary-container) !important;;
+}
+
+.custom-secondary-button {
+    background:  #FFABF3FF!important; //var(--mat-sys-primary) !important;
+    color:#810081FF!important; // var(--mat-sys-primary-container) !important;;
+}
+
+
+#login-form {
+    .form-group {
+        display: flex;
+        width: 100%;
+        flex-direction: column;
+        margin: 1rem;
+        mat-form-field {
+            width: 340px;
+        }
+    }
+
+    .form-button-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        margin-top: 10px;
+    }
+}
+
+
+.spacer {
+    flex-grow: 1;
+}
+.dialog-backdrop {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: rgba(0,0,0,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+.dialog-card {
+    width: 400px;
+    padding: 16px;
+}
